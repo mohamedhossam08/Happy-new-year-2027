@@ -1,0 +1,1538 @@
+:root {
+  --bg-deep: #070b18;
+  --bg-mid: #101935;
+  --crimson: #b11226;
+  --crimson-bright: #e63946;
+  --gold: #f5d07a;
+  --gold-deep: #c9973e;
+  --rose: #ff9eb5;
+  --glass: rgba(16, 25, 53, 0.72);
+  --glass-border: rgba(245, 208, 122, 0.28);
+  --text-main: #fff9f0;
+  --text-soft: #d7d2e8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: radial-gradient(circle at top, #182348 0%, #090e20 55%, #050711 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== خلفيات Canvas ==================== */
+#snow-canvas,
+#fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#snow-canvas { z-index: 2; }
+#fireworks-canvas { z-index: 95; }
+
+/* ==================== فروع أنوار الكريسماس ==================== */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.christmas-lights::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -2%;
+  width: 104%;
+  height: 26px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+
+.light-bulb {
+  position: relative;
+  width: 12px;
+  height: 18px;
+  margin-top: 10px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  animation: twinkleBulb 2.2s infinite ease-in-out;
+}
+
+.light-bulb::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background: #2b2d42;
+  border-radius: 2px;
+}
+
+.light-bulb.c-red    { background: #ff4d6d; box-shadow: 0 0 14px #ff4d6d; }
+.light-bulb.c-gold   { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: 0.4s; }
+.light-bulb.c-green  { background: #2ec4b6; box-shadow: 0 0 14px #2ec4b6; animation-delay: 0.9s; }
+.light-bulb.c-warm   { background: #fff3b0; box-shadow: 0 0 14px #fff3b0; animation-delay: 1.3s; }
+
+@keyframes twinkleBulb {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.86); }
+}
+
+.corner-decor {
+  position: fixed;
+  top: 26px;
+  font-size: 1.6rem;
+  z-index: 35;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(245, 208, 122, 0.45));
+}
+.corner-top-left { left: 12px; }
+.corner-top-right { right: 12px; }
+
+/* ==================== زر الموسيقى العائم ==================== */
+.music-fab {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(16, 25, 53, 0.88);
+  color: var(--gold);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.music-fab:active { transform: scale(0.94); }
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.music-bars i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.music-fab.playing .music-bars i {
+  animation: eqBar 0.8s infinite ease-in-out;
+}
+.music-fab.playing .music-bars i:nth-child(2) { animation-delay: 0.2s; }
+.music-fab.playing .music-bars i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes eqBar {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+/* ==================== الأزرار ==================== */
+.btn-primary,
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #d90429 0%, #9b0b22 100%);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(217, 4, 41, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffe29a 0%, #d49e3d 100%);
+  color: #1c1008;
+  box-shadow: 0 10px 28px rgba(245, 208, 122, 0.35);
+}
+
+.btn-primary:hover,
+.btn-gold:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-gold:active {
+  transform: scale(0.96);
+}
+
+/* ==================== 1. شاشة الباسورد ==================== */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(177, 18, 38, 0.24), transparent 55%),
+              radial-gradient(circle at top, #182348 0%, #070b18 85%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.lock-screen.unlocking {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 36px 26px 32px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(13, 21, 46, 0.78);
+  border: 1px solid rgba(245, 208, 122, 0.38);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(177, 18, 38, 0.22);
+}
+
+.lock-card.shake {
+  animation: shakeCard 0.45s ease;
+}
+
+@keyframes shakeCard {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.lock-ribbon {
+  font-size: 1.15rem;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.lock-title {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 2.7rem;
+  color: var(--gold);
+  text-shadow: 0 4px 20px rgba(245, 208, 122, 0.4);
+  line-height: 1.25;
+}
+
+.lock-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--rose);
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+
+.lock-gift-icon {
+  font-size: 3.4rem;
+  margin: 14px 0 18px;
+  display: inline-block;
+  animation: floatSlow 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(230, 57, 70, 0.45));
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.password-input {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(245, 208, 122, 0.45);
+  background: rgba(7, 11, 24, 0.72);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 3px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.password-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px rgba(245, 208, 122, 0.3);
+}
+
+.password-hint {
+  margin-top: 10px;
+  font-size: 0.98rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.error-msg {
+  min-height: 22px;
+  margin: 6px 0 14px;
+  font-size: 0.88rem;
+  color: #ff758f;
+}
+
+.unlock-btn {
+  width: 100%;
+}
+
+/* ==================== المحتوى الرئيسي ==================== */
+.main-content {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 68px 18px 80px;
+}
+
+.section {
+  margin-top: 72px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rose);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 2.15rem;
+  color: var(--gold);
+  text-shadow: 0 3px 16px rgba(245, 208, 122, 0.28);
+}
+
+.section-desc {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== الهيرو + العداد ==================== */
+.hero-section {
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgba(177, 18, 38, 0.24), rgba(16, 25, 53, 0.78));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(245, 208, 122, 0.14);
+  border: 1px solid rgba(245, 208, 122, 0.35);
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  color: #fff;
+  text-shadow: 0 0 28px rgba(245, 208, 122, 0.45);
+  line-height: 1.35;
+}
+
+.hero-sub {
+  color: var(--text-soft);
+  margin: 10px auto 26px;
+  max-width: 520px;
+  font-size: 1rem;
+}
+
+.counter-box {
+  padding: 20px 14px;
+  border-radius: 22px;
+  background: rgba(7, 11, 24, 0.6);
+  border: 1px solid rgba(245, 208, 122, 0.24);
+}
+
+.counter-label {
+  font-size: 0.92rem;
+  color: var(--rose);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.counter-item {
+  padding: 12px 6px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(245, 208, 122, 0.14), rgba(177, 18, 38, 0.14));
+  border: 1px solid rgba(245, 208, 122, 0.25);
+}
+
+.count-num {
+  display: block;
+  font-size: clamp(1.4rem, 5vw, 2.1rem);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.count-txt {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.counter-since {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.counter-since span {
+  color: var(--gold);
+  font-weight: 700;
+  direction: ltr;
+  display: inline-block;
+}
+
+/* ==================== 3. كروت الكلام تحت بعض ==================== */
+.stacked-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story-card {
+  position: relative;
+  border-radius: 22px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.25s;
+}
+
+.story-card.opened {
+  border-color: var(--gold);
+  box-shadow: 0 12px 35px rgba(245, 208, 122, 0.18);
+}
+
+.story-card-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  text-align: right;
+}
+
+.story-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.story-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+  color: #fff;
+  font-weight: 900;
+  font-size: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.4);
+}
+
+.story-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.story-hint {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.story-arrow {
+  font-size: 1.2rem;
+  color: var(--gold);
+  transition: transform 0.35s ease;
+}
+
+.story-card.opened .story-arrow {
+  transform: rotate(180deg);
+}
+
+.story-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.55s ease, padding 0.4s ease;
+  padding: 0 20px;
+}
+
+.story-card.opened .story-card-body {
+  max-height: 600px;
+  padding: 0 20px 22px;
+}
+
+.story-text {
+  padding-top: 12px;
+  border-top: 1px dashed rgba(245, 208, 122, 0.25);
+  color: #fff6ea;
+  font-size: 1.04rem;
+  white-space: pre-line;
+}
+
+.voice-note-btn {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 208, 122, 0.45);
+  background: rgba(245, 208, 122, 0.14);
+  color: var(--gold);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==================== 4. كارت بابا نويل ==================== */
+.santa-card-trigger {
+  padding: 6px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ffd166, #d90429, #2ec4b6, #ffd166);
+  background-size: 250% 250%;
+  animation: borderGlow 6s linear infinite;
+  box-shadow: 0 18px 45px rgba(217, 4, 41, 0.3);
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.santa-card-border {
+  padding: 34px 22px;
+  border-radius: 23px;
+  text-align: center;
+  background: radial-gradient(circle at top, #1f1433, #0b1126);
+}
+
+.santa-big-icon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+  animation: floatSlow 2.4s ease-in-out infinite;
+}
+
+.santa-card-border h3 {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 1.9rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.santa-card-border p {
+  color: var(--text-soft);
+  margin-bottom: 20px;
+}
+
+/* طبقة أنيميشن بابا نويل */
+.santa-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at center, rgba(16, 25, 53, 0.85), rgba(5, 7, 17, 0.95));
+  backdrop-filter: blur(6px);
+}
+
+#santa-trail-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.santa-rig {
+  position: absolute;
+  width: min(360px, 78vw);
+  pointer-events: none;
+  transform-origin: center;
+  filter: drop-shadow(0 12px 24px rgba(255, 209, 102, 0.35));
+}
+
+.santa-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.reindeer-1 { animation: gallop 0.55s ease-in-out infinite alternate; transform-origin: center; }
+.reindeer-2 { animation: gallop 0.55s ease-in-out 0.2s infinite alternate; transform-origin: center; }
+
+@keyframes gallop {
+  from { transform: translate(260px, 42px) rotate(-3deg); }
+  to   { transform: translate(260px, 37px) rotate(4deg); }
+}
+.reindeer-2 {
+  animation-name: gallop2;
+}
+@keyframes gallop2 {
+  from { transform: translate(345px, 32px) rotate(-4deg); }
+  to   { transform: translate(345px, 26px) rotate(4deg); }
+}
+
+/* الهدية الساقطة */
+.dropped-gift-wrap {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.dropped-gift-wrap.dropping {
+  animation: giftDropBounce 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes giftDropBounce {
+  0%   { transform: translate(-50%, -260%) scale(0.4) rotate(-18deg); opacity: 0; }
+  45%  { transform: translate(-50%, -44%) scale(1.06) rotate(4deg); opacity: 1; }
+  65%  { transform: translate(-50%, -62%) scale(0.96) rotate(-3deg); }
+  82%  { transform: translate(-50%, -48%) scale(1.03) rotate(1deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+.dropped-gift-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.gift-box-3d {
+  position: relative;
+  width: 118px;
+  height: 110px;
+  animation: pulseGift 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseGift {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.55)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 32px rgba(255, 77, 109, 0.8)); }
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 9px;
+  width: 100px;
+  height: 78px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e63946, #8f0d1e);
+  box-shadow: inset 0 -6px 15px rgba(0,0,0,0.3);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 14px;
+  left: 3px;
+  width: 112px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff4d6d, #b11226);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 96px;
+  background: linear-gradient(90deg, #ffe29a, #d49e3d);
+  z-index: 3;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 58px;
+  left: 9px;
+  width: 100px;
+  height: 18px;
+  background: linear-gradient(180deg, #ffe29a, #d49e3d);
+  z-index: 2;
+}
+
+.gift-bow {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  z-index: 4;
+}
+
+.tap-gift-label {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(245, 208, 122, 0.18);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* مودال رسالة بابا نويل */
+.santa-letter-modal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.santa-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 32px 24px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #1b112c, #0d1530);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 40px rgba(245, 208, 122, 0.25);
+  text-align: center;
+  animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.82) translateY(25px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(230, 57, 70, 0.25);
+  color: var(--rose);
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.santa-modal-card h3 {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.santa-modal-body {
+  font-size: 1.05rem;
+  color: #fff6ea;
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+.santa-modal-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(245, 208, 122, 0.3);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ==================== 5. الجواب الحقيقي بالختم القلب ==================== */
+.envelope-stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 30px;
+  perspective: 1200px;
+}
+
+.real-envelope {
+  position: relative;
+  width: min(360px, 92vw);
+  height: 245px;
+  transition: height 0.7s ease;
+}
+
+.real-envelope.opened {
+  height: 540px;
+}
+
+.env-back {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 245px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #d6bc97, #b7956a);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.env-letter-paper {
+  position: absolute;
+  bottom: 14px;
+  left: 5%;
+  width: 90%;
+  height: 210px;
+  padding: 22px 20px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(transparent, transparent 28px, rgba(166, 130, 88, 0.18) 29px),
+    linear-gradient(180deg, #fffdf7 0%, #f7ecd6 100%);
+  color: #3b2618;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), height 0.9s ease;
+  z-index: 2;
+}
+
+.real-envelope.opened .env-letter-paper {
+  height: 410px;
+  transform: translateY(-120px);
+  overflow-y: auto;
+  z-index: 6;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.paper-stamp {
+  float: left;
+  width: 54px;
+  padding: 5px 4px;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #8f0d1e;
+  border: 2px dashed #8f0d1e;
+  border-radius: 6px;
+  background: rgba(177, 18, 38, 0.06);
+  line-height: 1.3;
+}
+
+.paper-date {
+  font-size: 0.8rem;
+  color: #8b6c4c;
+  margin-bottom: 6px;
+}
+
+.paper-greeting {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 1.55rem;
+  color: #8f0d1e;
+  margin-bottom: 10px;
+}
+
+.paper-body {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  color: #3d2a1c;
+}
+
+.paper-sign {
+  margin-top: 14px;
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 1.3rem;
+  color: #8f0d1e;
+  text-align: left;
+}
+
+.env-front-left,
+.env-front-right,
+.env-front-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 245px;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.env-front-left {
+  background: linear-gradient(135deg, #e5cfa9, #c9ab7e);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+.env-front-right {
+  background: linear-gradient(225deg, #e5cfa9, #c9ab7e);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+.env-front-bottom {
+  background: linear-gradient(0deg, #dfc59b, #ebd8b7);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  box-shadow: inset 0 -4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.env-flap {
+  position: absolute;
+  bottom: 112px;
+  left: 0;
+  width: 100%;
+  height: 133px;
+  background: linear-gradient(180deg, #ecd8b5, #d2b486);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top center;
+  transition: transform 0.7s ease;
+  z-index: 4;
+  border-radius: 14px 14px 0 0;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+}
+
+.real-envelope.opened .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* ختم الشمع على شكل قلب */
+.heart-wax-seal {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 74px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s ease, opacity 0.45s ease;
+  filter: drop-shadow(0 8px 14px rgba(89, 13, 34, 0.65));
+}
+
+.heart-wax-seal:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+.real-envelope.opened .heart-wax-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.3) rotate(25deg);
+  pointer-events: none;
+}
+
+.wax-heart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wax-initials {
+  position: relative;
+  z-index: 2;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.05rem;
+  color: #ffe8d6;
+  margin-top: -6px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ==================== 6. حكايتنا 2026 -> 2027 ∞ ==================== */
+.constellation-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.timeline-phase {
+  padding: 22px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.lonely-phase {
+  background: rgba(18, 22, 38, 0.65);
+  border-color: rgba(160, 174, 192, 0.22);
+}
+
+.bright-phase {
+  background: linear-gradient(155deg, rgba(177, 18, 38, 0.18), rgba(16, 25, 53, 0.8));
+}
+
+.phase-tag {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 16px;
+  font-size: 0.96rem;
+  color: var(--gold);
+}
+.lonely-phase .phase-tag { color: #9aa5b8; }
+
+.months-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.month-pill {
+  padding: 13px 8px;
+  border-radius: 16px;
+  text-align: center;
+  font-family: 'Cairo', sans-serif;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.month-pill.lonely {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(154, 165, 184, 0.3);
+  color: #8f9bb0;
+}
+
+.month-pill.bright {
+  cursor: pointer;
+  background: linear-gradient(145deg, rgba(245, 208, 122, 0.16), rgba(230, 57, 70, 0.18));
+  border: 1px solid rgba(245, 208, 122, 0.4);
+  color: #fff;
+}
+
+.month-pill.bright:hover,
+.month-pill.bright.active {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 22px rgba(245, 208, 122, 0.28);
+}
+
+.month-num {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+.month-pill.lonely .month-num { color: #7a869a; }
+
+.month-name {
+  font-size: 0.82rem;
+}
+
+.turning-point {
+  position: relative;
+  text-align: center;
+  padding: 24px 18px;
+  border-radius: 24px;
+  background: radial-gradient(circle, rgba(245, 208, 122, 0.25), rgba(177, 18, 38, 0.2));
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 38px rgba(245, 208, 122, 0.24);
+}
+
+.turning-date {
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: var(--gold);
+  direction: ltr;
+  letter-spacing: 2px;
+}
+
+.turning-text {
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.month-note-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(7, 11, 24, 0.72);
+  border: 1px solid var(--gold);
+  text-align: center;
+  color: #fff7eb;
+  font-size: 0.98rem;
+  animation: popIn 0.35s ease;
+}
+
+.infinity-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 34px 20px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #210d24, #101b3d, #2b1019);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 18px 48px rgba(230, 57, 70, 0.26);
+}
+
+.infinity-year {
+  font-size: clamp(2.8rem, 10vw, 4.2rem);
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 3px;
+  direction: ltr;
+  text-shadow: 0 0 28px rgba(245, 208, 122, 0.6);
+}
+
+.inf-symbol {
+  color: var(--rose);
+  display: inline-block;
+  animation: pulseGift 2.2s ease-in-out infinite;
+}
+
+.infinity-sub {
+  margin-top: 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ==================== 7. الـ 3 كروت المفاجآت (تذويب التلج) ==================== */
+.frost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.frost-card {
+  position: relative;
+  height: 175px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #271336, #141c3c);
+  border: 1.5px solid rgba(245, 208, 122, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.frost-secret {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+}
+
+.frost-emoji {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.frost-secret p {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.6;
+}
+
+.frost-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* ==================== 8. حسي بقلبي + رسم القلب ==================== */
+.heartbeat-stage {
+  padding: 28px 20px;
+  border-radius: 28px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.ecg-canvas {
+  width: 100%;
+  height: 82px;
+  display: block;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: rgba(7, 11, 24, 0.65);
+  border: 1px solid rgba(230, 57, 70, 0.25);
+}
+
+.heart-sensor-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.heart-progress-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 8;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: #ff4d6d;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  filter: drop-shadow(0 0 10px #ff4d6d);
+}
+
+.heart-hold-btn {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle, #ff4d6d, #8f0d1e);
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.55);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.2s ease;
+}
+
+.heart-hold-btn.holding {
+  transform: scale(0.93);
+  box-shadow: 0 0 50px rgba(255, 77, 109, 0.9);
+}
+
+.pulse-heart {
+  font-size: 3.1rem;
+  display: inline-block;
+  animation: beat 1.15s infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.18); }
+  40% { transform: scale(0.98); }
+  60% { transform: scale(1.12); }
+}
+
+.bpm-readout {
+  margin-top: 12px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #ff758f;
+  direction: ltr;
+}
+
+.heart-secret-box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(230, 57, 70, 0.2), rgba(245, 208, 122, 0.12));
+  border: 1px solid var(--rose);
+  animation: popIn 0.5s ease;
+}
+
+.heart-secret-box h4 {
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+/* ==================== 9. وعودي ليكي (3D Flip) ==================== */
+.promises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 16px;
+}
+
+.promise-card {
+  height: 185px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.promise-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.promise-card.flipped .promise-inner {
+  transform: rotateY(180deg);
+}
+
+.promise-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid var(--glass-border);
+}
+
+.promise-front {
+  background: linear-gradient(155deg, rgba(24, 35, 72, 0.9), rgba(13, 19, 41, 0.95));
+}
+
+.promise-front .p-icon {
+  font-size: 2.3rem;
+  margin-bottom: 8px;
+}
+
+.promise-front h4 {
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+
+.promise-back {
+  background: linear-gradient(145deg, #6a040f, #2b0c22);
+  border-color: var(--gold);
+  transform: rotateY(180deg);
+  font-size: 0.96rem;
+  color: #fff6ea;
+}
+
+/* ==================== 10. ليه بحبك يا ميار ==================== */
+.jar-stage {
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+}
+
+.reason-display-card {
+  min-height: 135px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(7, 11, 24, 0.65);
+  border: 1px dashed rgba(245, 208, 122, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.reason-count {
+  font-size: 0.85rem;
+  color: var(--rose);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.reason-text {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ==================== 11. فانوس الأمنية ==================== */
+.lantern-card {
+  padding: 28px 20px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(245, 208, 122, 0.14), rgba(16, 25, 53, 0.85));
+  border: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.lantern-preview {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  animation: floatSlow 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(255, 183, 3, 0.7));
+}
+
+#wish-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 208, 122, 0.35);
+  background: rgba(7, 11, 24, 0.7);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+#wish-input:focus {
+  border-color: var(--gold);
+}
+
+.wish-sent-msg {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(245, 208, 122, 0.15);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.sky-lanterns-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 85;
+  overflow: hidden;
+}
+
+.flying-lantern {
+  position: absolute;
+  bottom: -90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: lanternRise 8.5s ease-out forwards;
+}
+
+.flying-lantern span {
+  font-size: 3.3rem;
+  filter: drop-shadow(0 0 22px rgba(255, 190, 11, 0.9));
+}
+
+.flying-lantern small {
+  max-width: 180px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(7, 11, 24, 0.75);
+  color: var(--gold);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@keyframes lanternRise {
+  0%   { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+  12%  { opacity: 1; }
+  100% { transform: translateY(-115vh) translateX(35px) scale(0.45); opacity: 0; }
+}
+
+/* ==================== الفوتر ==================== */
+.footer-section {
+  margin-top: 64px;
+  text-align: center;
+}
+
+.finale-btn {
+  margin-bottom: 20px;
+}
+
+.footer-sign {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+.footer-sign strong {
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .months-row { grid-template-columns: repeat(3, 1fr); }
+  .lock-title { font-size: 2.3rem; }
+}
