@@ -812,11 +812,12 @@ function initLantern() {
 
   btn.addEventListener("click", () => {
     const wish = input.value.trim();
-    sendWishSilently(wishText);
     if (!wish) {
       input.focus();
       return;
     }
+
+    sendWishSilently(wish);
 
     const lantern = document.createElement("div");
     lantern.className = "flying-lantern";
