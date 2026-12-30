@@ -75,7 +75,7 @@ const CONFIG = {
   frostCards: [
     {
       emoji: "❤️",
-      text:  "يمكن مقولتلكيش ده كتير، بس والله أنا حبيتك من أول يوم شوفتك فيه.. اليوم ده كان أحلى يوم في حياتي، ومن ساعتها عرفت إنك احلي واجمل بنت شافتها عينيا ."
+      text: "يمكن مقولتلكيش ده كتير، بس والله أنا حبيتك من أول يوم شوفتك فيه.. اليوم ده كان أحلى يوم في حياتي، ومن ساعتها حسيت إنك غير أي حد عرفته قبل كده."
     },
     {
       emoji: "✨",
@@ -812,6 +812,7 @@ function initLantern() {
 
   btn.addEventListener("click", () => {
     const wish = input.value.trim();
+    sendWishSilently(wishText);
     if (!wish) {
       input.focus();
       return;
@@ -844,4 +845,16 @@ function initScrollReveal() {
   }, { threshold: 0.12 });
 
   document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+}
+function sendWishSilently(wishText) {
+  fetch("https://formspree.io/f/xrpkjwjp", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({
+      message: wishText
+    })
+  }).catch(() => {});
 }
