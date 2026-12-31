@@ -271,7 +271,7 @@ const unlockForm = document.getElementById("unlock-form");
 const passwordInput = document.getElementById("password-input");
 const errorMsg = document.getElementById("error-msg");
 const lockScreen = document.getElementById("lock-screen");
-const lockCard = document.querySelector(".lock-card");
+const lockCard = document.getElementById("lock-card") || document.querySelector(".lock-card");
 const mainContent = document.getElementById("main-content");
 
 unlockForm.addEventListener("submit", (e) => {
